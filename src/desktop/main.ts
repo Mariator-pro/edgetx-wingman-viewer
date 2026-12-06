@@ -33,7 +33,7 @@ async function start(): Promise<void> {
   limitPermissions();
   nameForTiles();
   // only the installed app updates itself, not a start from the source folder
-  const updates = app.isPackaged ? appUpdates() : undefined;
+  const updates = app.isPackaged ? appUpdates('https://github.com/Mariator-pro/edgetx-wingman-viewer/releases') : undefined;
   // any free port: language, theme and stick mode are kept by the server, not by the page's address
   const server = await startServer({
     paths: paths(),

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ErrorCode } from '../core/errors.ts';
-import { FILE_NAME_HEADER, TOKEN_HASH, TOKEN_HEADER, TOKEN_META, type ProgressEvent, type StateView } from '../server/api.ts';
+import { FILE_NAME_HEADER, TOKEN_HASH, TOKEN_HEADER, TOKEN_META, type StateView } from '../server/api.ts';
 import { ApiError } from './errors.ts';
 
 export { ApiError, errorText } from './errors.ts';
@@ -58,19 +58,13 @@ function reloadPage(): void {
   location.reload();
 }
 
-// Live state and progress from the server (Server-Sent Events).
-export function useServer(): { state?: StateView; progress?: ProgressEvent; connected: boolean } {
+// Live state from the server (Server-Sent Events).
+export function useServer(): { state?: StateView; connected: boolean } {
   const [state, setState] = useState<StateView>();
-  const [progress, setProgress] = useState<ProgressEvent>();
   const [connected, setConnected] = useState(false);
   useEffect(() => {
     const es = new EventSource(`/api/events?token=${encodeURIComponent(token)}`);
-    es.addEventListener('state', (e) => {
-      const next = JSON.parse((e as MessageEvent).data) as StateView;
-      setState(next);
-      if (!next.busy) setProgress(undefined);
-    });
-    es.addEventListener('progress', (e) => setProgress(JSON.parse((e as MessageEvent).data) as ProgressEvent));
+    es.addEventListener('state', (e) => setState(JSON.parse((e as MessageEvent).data) as StateView));
     es.onopen = () => setConnected(true);
     es.onerror = () => {
       setConnected(false);
@@ -79,5 +73,5 @@ export function useServer(): { state?: StateView; progress?: ProgressEvent; conn
     };
     return () => es.close();
   }, []);
-  return { state, progress, connected };
+  return { state, connected };
 }

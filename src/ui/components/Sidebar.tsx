@@ -1,6 +1,6 @@
 import { Button, Spinner, Tooltip } from '@heroui/react';
 import { useRef, type ReactNode } from 'react';
-import type { ProgressEvent, RadioView, StateView } from '../../server/api.ts';
+import type { RadioView, StateView } from '../../server/api.ts';
 import { ago, dateTime, useNow } from '../dates.ts';
 import { sidebarClass } from '../sidebarLayout.ts';
 import { usePrefs } from '../usePrefs.ts';
@@ -38,7 +38,6 @@ function IconAction(props: { label: string; note?: ReactNode; children: ReactNod
 
 export function Sidebar(props: {
   state?: StateView;
-  progress?: ProgressEvent;
   page: Page;
   viewerLabel?: string; // the flight shown in the viewer
   canView: boolean; // a flight is chosen for the viewer
@@ -47,7 +46,7 @@ export function Sidebar(props: {
   onImport: (file: File) => void;
   onAppUpdate: () => void;
 }) {
-  const { state, progress, page, viewerLabel, canView, onNavigate, onCleanUp, onImport, onAppUpdate } = props;
+  const { state, page, viewerLabel, canView, onNavigate, onCleanUp, onImport, onAppUpdate } = props;
   const { t, theme, setTheme, sidebarCollapsed: collapsed, toggleSidebar } = usePrefs();
   const now = useNow();
   const file = useRef<HTMLInputElement>(null);
@@ -57,7 +56,7 @@ export function Sidebar(props: {
     ? appUpdate.restarting
       ? t.appRestarting
       : updatingApp
-        ? t.appDownloading(progress?.op === 'appUpdate' ? (progress.done ?? 0) : 0)
+        ? t.appDownloading(appUpdate.percent ?? 0)
         : t.appUpdateAvailable(appUpdate.version)
     : '';
   const copiedText = state?.lastSync ? t.lastCopied(ago(state.lastSync, t.locale, now)) : t.notCopied;

@@ -3,7 +3,7 @@
   "productName": "EdgeTX Wingman Viewer",
   "desktopName": "edgetx-wingman-viewer.desktop",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Flight map and log viewer for EdgeTX radios",
   "author": "Mariator-pro",
   "license": "MIT",

@@ -13,7 +13,7 @@ import { usePrefs } from './usePrefs.ts';
 import { OPEN_SETTINGS } from './menu.ts';
 
 export function App() {
-  const { state, progress, connected } = useServer();
+  const { state, connected } = useServer();
   const { t } = usePrefs();
   const [page, setPage] = useState<Page>('flights');
   const [flights, setFlights] = useState<FlightView[]>();
@@ -70,7 +70,6 @@ export function App() {
       <Toast.Provider />
       <Sidebar
         state={state}
-        progress={progress}
         page={page}
         viewerLabel={flightKey ? viewerLabel : undefined}
         canView={!!flightKey}
@@ -87,7 +86,7 @@ export function App() {
         }
         onAppUpdate={() => run(() => post('/api/app-update'))}
       />
-      <main className="box-border flex min-w-0 flex-[999_1_640px] flex-col gap-6 p-7">
+      <main className="box-border flex min-w-0 flex-[999_1_640px] flex-col gap-6 p-7 [&>*]:max-w-6xl">
         {!connected && state && (
           <Alert status="warning">
             <Alert.Indicator />

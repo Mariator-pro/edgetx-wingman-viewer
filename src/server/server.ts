@@ -25,7 +25,6 @@ import {
   type MapSettingsView,
   type LicensesView,
   type PrefsView,
-  type ProgressEvent,
   type StateView,
   type TrackView,
 } from './api.ts';
@@ -44,7 +43,7 @@ export interface ServerOptions {
 export interface AppUpdates {
   view: () => AppUpdateView | undefined;
   onChange: (fn: () => void) => void;
-  install: (onProgress: (pct: number) => void) => Promise<void>;
+  install: () => Promise<void>;
 }
 
 class HttpError<C extends ErrorCode> extends AppError<C> {
@@ -228,7 +227,6 @@ export async function startServer(o: ServerOptions): Promise<RunningServer> {
     const msg = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
     for (const c of clients) c.write(msg);
   };
-  const progress = (e: ProgressEvent) => send('progress', e);
   const state = (): StateView => {
     const appUpdate = o.appUpdates?.view();
     return {
@@ -506,7 +504,7 @@ export async function startServer(o: ServerOptions): Promise<RunningServer> {
       const u = o.appUpdates;
       if (!u?.view()?.installable) throw new HttpError(400, 'invalidRequest', { what: 'app update' });
       return op('appUpdate', () =>
-        u.install((pct) => progress({ op: 'appUpdate', text: `App update ${pct} %`, done: pct, total: 100 })).catch((e: unknown) => {
+        u.install().catch((e: unknown) => {
           console.error(e);
           throw new AppError('appUpdateFailed');
         }),
