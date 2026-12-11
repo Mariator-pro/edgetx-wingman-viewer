@@ -116,7 +116,7 @@ describe.skipIf(!hasWingman)('Flight Bag models on a card', () => {
     expect(v.own?.map((o) => o.key)).toEqual(['gpsView', 'barStyle']);
     const page = v.own?.[0];
     expect(page?.label).toBe('Page style');
-    expect(page?.desc).toBe('Global: as set under Display (Compass). Or a choice only for this model.');
+    expect(page?.desc).toBe('Style for this model only (Global is Compass under Display)');
     expect(page?.choices.map((x) => x.id)).toEqual(['', 'compass', 'horizon', 'tiles']);
     expect(page?.choices[0]?.label).toBe('Global');
     expect(v.draft.own ?? {}).toEqual({});
