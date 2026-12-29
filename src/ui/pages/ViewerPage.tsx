@@ -40,6 +40,7 @@ export function ViewerPage(props: {
   const [note, setNote] = useState<string>();
   const [tag, setTag] = useState('');
   const [tagOpen, setTagOpen] = useState(false);
+  const [inputKey, setInputKey] = useState(flightKey);
 
   useEffect(() => {
     if (!flightKey) return;
@@ -59,11 +60,13 @@ export function ViewerPage(props: {
     // onLabel is new on every render of the parent
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flightKey, refreshKey, t.locale]);
-  useEffect(() => {
+  // another flight: drop unsaved input
+  if (inputKey !== flightKey) {
+    setInputKey(flightKey);
     setNote(undefined);
     setTag('');
     setTagOpen(false);
-  }, [flightKey]);
+  }
 
   if (!flightKey || missing) return <p className="m-0 text-muted">{t.chooseFlight}</p>;
   if (!flight || flight.key !== flightKey) return <Spinner />;

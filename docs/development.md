@@ -24,7 +24,7 @@ This is also what the [browser interface](browser-interface.md) and the [command
 - `npm run desktop`: build and start the desktop app from the source
 - `npm run dist`: build the desktop app for this computer into `release/`
 
-The logs in `tests/fixtures/` and the sample flight in `assets/sample/` come from the EdgeTX simulator. `node scripts/sim-logs.ts [name]` makes them again (`sample` for the sample flight); it needs a local copy of [Flight Wingman](https://github.com/Mariator-pro/edgetx-flight-wingman) in `WINGMAN_REPO` and runs in real time, a few minutes per log.
+The logs in `tests/fixtures/` and the sample flight in `assets/sample/` come from the EdgeTX simulator. `node scripts/sim-logs.ts [name]` makes them again (`sample` for the sample flight); it needs the simulator scripts, which are not public, next to this folder (or in `SIMULATOR_REPO`) together with a local copy of [Flight Wingman](https://github.com/Mariator-pro/edgetx-flight-wingman), and runs in real time, a few minutes per log.
 
 ## Making a release
 

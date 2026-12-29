@@ -8,8 +8,6 @@ See every flight from your EdgeTX radio on a map, in 2D and 3D, and play it back
 
 Desktop app for macOS, Windows and Linux, in English and German (English by default, German under Settings). For advanced use, a [browser interface](docs/browser-interface.md) and a [command line tool](docs/command-line.md) are available when running from source.
 
-**Early version:** copying logs, the list of flights, the map with playback, values, charts and export all work. It has been tested with logs from the EdgeTX simulator; the check on a real radio is still to come.
-
 ## 📚 Table of Contents
 
 - [What it does](#-what-it-does)
@@ -140,7 +138,7 @@ With the radio connected, "Flight Bag" in the sidebar sets your Lua apps (Lipo N
 - **Last flights**: the last positions GPS Homer stored when the telemetry ended, with "Open map", "Copy position" and, when the app has the flight, "Open flight".
 - **Save** writes the settings to the SD card, and writes nothing while a value breaks one of the apps' rules. Each file is written next to the old one first and then replaces it, so unplugging the radio while saving never leaves half a file.
 
-This part is new. Saving has been checked on a radio (the widget and Flight Bag on the radio take the new values without a restart); the other checks on a radio are still to come.
+The widget and Flight Bag on the radio take the new values without a restart.
 
 ### 6. Settings
 

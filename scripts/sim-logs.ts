@@ -1,6 +1,6 @@
-// Writes the test logs in tests/fixtures/ with the EdgeTX simulator of the Wingman repo
-// (Mariator-pro/edgetx-flight-wingman, tools/sim/, needs its VS Code extension and firmware).
-// Usage: WINGMAN_REPO=<path to the Wingman repo> node scripts/sim-logs.ts [name | sample]
+// Writes the test logs in tests/fixtures/ with the EdgeTX simulator edgetx-simulator (SIMULATOR_REPO, default
+// next to this repo) and Wingman (Mariator-pro/edgetx-flight-wingman, WINGMAN_REPO, default next to the simulator).
+// Usage: node scripts/sim-logs.ts [name | sample]
 // (sample: the app's sample flight in assets/sample/, about three minutes)
 // Each fixture is a small SD card: RADIO/radio.yml, MODELS/, the cores' settings and LOGS/.
 // Runs in real time (about six minutes for all).
@@ -8,9 +8,8 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 
-const REPO = process.env.WINGMAN_REPO;
-if (!REPO) throw new Error('Set WINGMAN_REPO to the Wingman repo.');
-const sim = createRequire(import.meta.url)(join(REPO, 'tools/sim/sim-lib.js'));
+const SIMULATOR = process.env.SIMULATOR_REPO ?? join(import.meta.dirname, '..', '..', 'edgetx-simulator');
+const sim = createRequire(import.meta.url)(join(SIMULATOR, 'src/core/sim-lib.js'));
 const OUT = join(import.meta.dirname, '..', 'tests', 'fixtures');
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
