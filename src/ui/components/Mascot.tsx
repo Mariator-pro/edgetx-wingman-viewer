@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // The Wingman quad flying back and forth in the free space it is given (header of the flights page).
+// introMascot.ts draws the same shapes in the start animation: change both.
 const WIDTH = 70; // px, the svg's width
 const SPEED = 90; // px/s on average
 const HOLD = 1100; // ms hovering at each end
@@ -115,7 +116,7 @@ export function Mascot() {
   const frameStroke = 'stroke-[#2b2b2b] dark:stroke-[#55585c]';
   return (
     <div ref={track} aria-hidden="true" className="pointer-events-none relative h-10 min-w-0 flex-1 basis-0">
-      <svg ref={drone} viewBox="-66 -54 132 96" className="absolute -top-1.5 left-0 will-change-transform" width={WIDTH} height={51}>
+      <svg ref={drone} viewBox="-66 -54 132 96" className="mascot absolute -top-1.5 left-0 will-change-transform" width={WIDTH} height={51}>
         <g className={frameStroke} strokeWidth={4} strokeLinecap="round">
           <line x1={-10} y1={-8} x2={-36} y2={-14} />
           <line x1={10} y1={-8} x2={36} y2={-14} />

@@ -104,6 +104,9 @@ export const TOKEN_HASH = 'token';
 export const TOKEN_META = 'wingman-viewer-token';
 export const FILE_NAME_HEADER = 'x-file-name';
 
+// In the address the desktop app opens its window at: the page plays the start animation.
+export const INTRO_PARAM = 'intro';
+
 // Language and theme, kept by the server: the port changes with every start, and the browser keeps
 // what a page stores per port, so it would forget them.
 export interface PrefsView {
